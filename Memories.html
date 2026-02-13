@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความทรงจำของเรา</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 340px;
+            padding: 30px 15px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-radius: 25px;
+            margin-bottom: 15px;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .caption {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--pink-dark);
+            padding: 12px;
+            font-size: 15px;
+            border-radius: 15px;
+            margin: 10px auto;
+            width: 85%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            min-height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid var(--pink-main);
+            color: var(--pink-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 10px 8px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:active {
+            background: var(--pink-main);
+            color: white;
+        }
+
+        .footer-btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(201, 24, 74, 0.3);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div class="title">ความทรงจำของเรา 📮</div>
+
+        <div class="slider-container">
+            <div class="slides" id="slides">
+                <div class="slide"><img src="2.jpg" alt="Memory 1"></div>
+                <div class="slide"><img src="3.jpg" alt="Memory 2"></div>
+                <div class="slide"><img src="4.jpg" alt="Memory 3"></div>
+                <div class="slide"><img src="5.jpg" alt="Memory 4"></div>
+                <div class="slide"><img src="6.jpg" alt="Memory 5"></div>
+                <div class="slide"><img src="1.jpg" alt="Memory 6"></div>
+            </div>
+        </div>
+
+        <div class="caption" id="caption">เดทแรกของเราที่เบญจธารา</div>
+
+        <div class="controls">
+            <button class="nav-btn" onclick="prevSlide()">❮</button>
+            <button class="nav-btn" onclick="nextSlide()">❯</button>
+        </div>
+
+        <a href="menu.html" class="footer-btn">กลับหน้าเมนู</a>
+    </div>
+
+    <script>
+        const slides = document.getElementById('slides');
+        const captionText = document.getElementById('caption');
+        const totalSlides = 6; // แก้เป็น 6 รูป
+        let currentIndex = 0;
+
+        // ข้อความบรรยายตามลำดับรูปภาพ
+        const captions = [
+            "เดทแรกของเราที่เบญจธารา",       // รูป 1 (2.jpg)
+            "มื้อแรกที่เธอเลี้ยง 💖",         // รูป 2 (3.jpg)
+            "มื้อแรกที่เค้าเลี้ยง 🍽️",         // รูป 3 (4.jpg)
+            "เล่นเกมด้วยกันครั้งแรก 🎮",      // รูป 4 (5.jpg)
+            "กินตี้น้อยด้วยกันครั้งแรก 🥘",    // รูป 5 (6.jpg)
+            "ไปเที่ยวทะเลด้วยกันครั้งแรก 🌊"   // รูป 6 (1.jpg)
+        ];
+
+        function updateSlider() {
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+            captionText.innerText = captions[currentIndex];
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        // รองรับการปัดหน้าจอ
+        let touchstartX = 0;
+        let touchendX = 0;
+
+        slides.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
+        slides.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchstartX - touchendX > 50) nextSlide();
+            if (touchendX - touchstartX > 50) prevSlide();
+        });
+    </script>
+
+</body>
+</html>

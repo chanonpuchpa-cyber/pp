@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+            --text-gray: #555;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 300px;
+            padding: 40px 25px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 26px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .sub-title {
+            color: var(--pink-main);
+            font-size: 14px;
+            margin-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        .message-box {
+            background-color: #F8F9FA;
+            border-radius: 20px;
+            padding: 20px;
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            border: 1px solid #f0f0f0;
+            min-height: 72px; /* ล็อคความสูงกล่องไม่ให้ขยับตอนพิมพ์ */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ตัวกระพริบตอนพิมพ์ (Cursor) */
+        #typing-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: var(--pink-main);
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .start-btn {
+            background-color: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(251, 111, 146, 0.4);
+            opacity: 0; /* ซ่อนปุ่มไว้ก่อนจนกว่าจะพิมพ์เสร็จ */
+            transform: translateY(10px);
+        }
+
+        .show-btn {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+            background-color: var(--pink-dark);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div class="heart-icon">💘</div>
+        
+        <h1 class="title">My Valentine</h1>
+        <div class="sub-title">for the one I love</div>
+
+        <div class="message-box">
+            <span id="typing-text"></span>
+        </div>
+
+        <a href="passcode.html" id="action-btn" class="start-btn">ดูเรื่องราวของเรา</a>
+    </div>
+
+    <script>
+        const text = "ของขวัญวาเลนไทน์ปีนี้ คือการมีเธออยู่ข้างๆ เหมือนทุกวัน";
+        const typingSpeed = 100; // ความเร็วในการพิมพ์ (มิลลิวินาที)
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("typing-text").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, typingSpeed);
+            } else {
+                // เมื่อพิมพ์เสร็จให้แสดงปุ่มออกมา
+                document.getElementById("action-btn").classList.add("show-btn");
+            }
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเสร็จ
+        window.onload = typeWriter;
+    </script>
+
+</body>
+</html>

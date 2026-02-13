@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บันทึกความทรงจำ</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            padding: 40px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* ส่วนของกล้อง */
+        .camera-container {
+            position: relative;
+            width: 200px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .camera-icon {
+            font-size: 100px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+        }
+
+        /* ส่วนของรูปโพลารอยด์ที่จะเลื่อนออกมา */
+        .polaroid-frame {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1;
+            transition: all 2s ease-in-out;
+            opacity: 0;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: sepia(0.2) contrast(1.1); /* แต่งรูปให้ดูวินเทจ */
+        }
+
+        /* แอนิเมชันตอนรูปเลื่อนออกมา */
+        .photo-out {
+            top: 150px !important;
+            opacity: 1 !important;
+            transform: translateX(-50%) rotate(-5deg) !important;
+        }
+
+        .btn-capture {
+            background-color: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 180px; /* เว้นที่ให้รูปเลื่อนลงมา */
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(251, 111, 146, 0.4);
+        }
+
+        .btn-capture:active {
+            transform: scale(0.95);
+        }
+
+        .footer-btn {
+            display: block;
+            margin-top: 20px;
+            color: var(--pink-dark);
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div class="title">ถ่ายรูปโพลารอยด์</div>
+        <div class="subtitle">เก็บช่วงเวลาน่ารักของเราไว้</div>
+
+        <div class="camera-container">
+            <div class="polaroid-frame" id="photo">
+                <img src="1.jpg" alt="Our Memory"> <p style="margin: 10px 0 0 0; font-size: 12px; color: #555;">❤️ 14 Feb 2026</p>
+            </div>
+            
+            <div class="camera-icon">📸</div>
+        </div>
+
+        <button class="btn-capture" id="shutter" onclick="takePhoto()">กดเพื่อถ่ายรูป</button>
+
+        <a href="menu.html" class="footer-btn">กลับหน้าเมนู</a>
+    </div>
+
+    <script>
+        function takePhoto() {
+            const photo = document.getElementById('photo');
+            const shutterBtn = document.getElementById('shutter');
+
+            // ทำให้รูปเลื่อนออกมา
+            photo.classList.add('photo-out');
+            
+            // เปลี่ยนข้อความปุ่ม
+            shutterBtn.innerText = "บันทึกแล้ว ❤️";
+            shutterBtn.style.backgroundColor = "#C9184A";
+            shutterBtn.disabled = true;
+
+            // เพิ่มระบบสั่นเบาๆ (ถ้าเปิดบนมือถือ)
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        }
+    </script>
+
+</body>
+</html>

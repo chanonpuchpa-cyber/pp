@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รู้จักเราดีแค่ไหนนะ</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+            --correct-bg: #d4edda;
+            --correct-text: #155724;
+            --wrong-bg: #f8d7da;
+            --wrong-text: #721c24;
+            --pink-medium: #FFB3C1;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 340px;
+            padding: 35px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .question-num {
+            color: var(--pink-main);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .question-box {
+            background-color: #F8F9FA;
+            border-radius: 20px;
+            padding: 20px;
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+            border: 2px dashed var(--pink-medium);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .option:active {
+            transform: scale(0.98);
+        }
+
+        .option.correct {
+            background-color: var(--correct-bg) !important;
+            color: var(--correct-text) !important;
+            border-color: #c3e6cb !important;
+        }
+
+        .option.wrong {
+            background-color: var(--wrong-bg) !important;
+            color: var(--wrong-text) !important;
+            border-color: #f5c6cb !important;
+        }
+
+        #result-area {
+            display: none;
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--pink-main);
+            color: white;
+            font-size: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+        }
+
+        .footer-btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div id="quiz-area">
+            <div class="title">รู้จักเราดีแค่ไหน</div>
+            <div class="question-num" id="q-num">ข้อที่ 1 / 5</div>
+
+            <div class="question-box" id="question">
+                กำลังโหลดคำถาม...
+            </div>
+
+            <div id="options"></div>
+        </div>
+
+        <div id="result-area">
+            <div class="title">เก่งมากเลย!</div>
+            <p style="color: #888; margin-top: 10px;">คะแนนที่คุณได้คือ</p>
+            <div class="score-circle" id="final-score">0/5</div>
+            <p id="result-msg" style="margin-bottom: 25px; color: #555; padding: 0 10px;"></p>
+            <a href="menu.html" class="footer-btn">กลับหน้าเมนู</a>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                q: "เราเจอกันที่ไหนครั้งแรก?",
+                options: ["ห้าง", "ปั๊ม", "โรงแรม", "โต้รุ่งสระแก้ว"],
+                correct: 1
+            },
+            {
+                q: "หนังเรื่องแรกที่ดูด้วยกันคือ?",
+                options: ["เดอะคอนเจอริ่ง", "ธี่หยด 2", "ฮาลาบาลาป่าจิตหลุด", "มือปืน"],
+                correct: 2
+            },
+            {
+                q: "ของขวัญชิ้นแรกที่เค้าซื้อให้คือ?",
+                options: ["พวงกุญแจ", "ตุ๊กตา", "แหวน", "สร้อยคอ"],
+                correct: 3 
+            },
+            {
+                q: "กินข้ามมื้อแรกที่ไหน?",
+                options: ["บิ๊กซี", "โต้รุ่ง", "ฮาจิบัง", "KFC"],
+                correct: 1 
+            },
+            {
+                q: "คุยกันวันแรกวันไหน?",
+                options: ["10 กุมภาพันธ์", "8 กุมภาพันธ์", "14 กุมภาพันธ์", "9 กุมภาพันธ์"],
+                correct: 1 
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQ];
+            document.getElementById("q-num").innerText = `ข้อที่ ${currentQ + 1} / ${quizData.length}`;
+            document.getElementById("question").innerText = q.q;
+            
+            const optionsDiv = document.getElementById("options");
+            optionsDiv.innerHTML = "";
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("div");
+                btn.className = "option";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btn) {
+            const correct = quizData[currentQ].correct;
+            const allOptions = document.querySelectorAll(".option");
+            
+            allOptions.forEach(opt => opt.style.pointerEvents = "none");
+
+            if (selected === correct) {
+                btn.classList.add("correct");
+                score++;
+            } else {
+                btn.classList.add("wrong");
+                allOptions[correct].classList.add("correct");
+            }
+
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1500);
+        }
+
+        function showResult() {
+            document.getElementById("quiz-area").style.display = "none";
+            document.getElementById("result-area").style.display = "block";
+            document.getElementById("final-score").innerText = `${score}/${quizData.length}`;
+            
+            let msg = "";
+            if(score === quizData.length) msg = "แฟนพันธุ์แท้ตัวจริง! รักที่สุด ❤️";
+            else if(score >= 3) msg = "เก่งมากเลย ขอบคุณที่ใส่ใจนะจ๊ะ 🥰";
+            else msg = "ไม่เป็นไรนะ เดี๋ยวเค้าเล่าให้ฟังใหม่ 😋";
+            
+            document.getElementById("result-msg").innerText = msg;
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>

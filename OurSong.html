@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เพลงของเรา</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .card {
+            background: white;
+            width: 320px;
+            padding: 40px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* แผ่นเสียงหมุนๆ */
+        .vinyl-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            background: #111;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: spin 5s linear infinite;
+            animation-play-state: paused; /* เริ่มต้นให้หยุดไว้ก่อน */
+        }
+
+        /* รอยเส้นบนแผ่นเสียง */
+        .vinyl::before {
+            content: "";
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border: 2px solid #222;
+            border-radius: 50%;
+        }
+
+        /* รูปปกเพลงตรงกลางแผ่นเสียง */
+        .vinyl-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #333;
+            z-index: 2;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* กล่องข้อความความหมายเพลง */
+        .song-desc {
+            background-color: #F8F9FA;
+            padding: 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .yt-btn {
+            background-color: #FF0000; /* สีแดง YouTube */
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .footer-btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            width: 80%;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="card">
+        <div class="title">เพลงของเรา</div>
+        <div class="subtitle">เพลงนี้อยากให้เธอฟังนะ</div>
+
+        <div class="vinyl-container">
+            <div class="vinyl" id="vinyl">
+                <img src="2.jpg" class="vinyl-cover" alt="Song Cover">
+            </div>
+        </div>
+
+        <div class="song-desc">
+            เพลงนี้อาจไม่ได้พิเศษสำหรับใคร <br>
+            แต่สำหรับเรามันคือทุกความรู้สึกที่มีให้เธอ ❤️
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=5y6xqfFbg2s" target="_blank" class="yt-btn" onclick="startVinyl()">
+            <span>▶️</span> เปิดเพลงนี้บน YouTube
+        </a>
+
+        <a href="menu.html" class="footer-btn">กลับหน้าเมนู</a>
+    </div>
+
+    <script>
+        function startVinyl() {
+            const vinyl = document.getElementById('vinyl');
+            vinyl.style.animationPlayState = 'running'; // ให้แผ่นเสียงหมุนเมื่อกดฟังเพลง
+        }
+    </script>
+
+</body>
+</html>

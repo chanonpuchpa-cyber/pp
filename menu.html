@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story</title>
+    <style>
+        /* สไตล์พื้นฐานและสี */
+        :root {
+            --pink-soft: #FFF0F3;
+            --pink-medium: #FFB3C1;
+            --pink-dark: #C9184A;
+            --bg-card: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--pink-soft);
+            font-family: 'Prompt', sans-serif; /* แนะนำให้ใช้ Font นุ่มๆ */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* ตัวการ์ดหลัก */
+        .container {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 350px;
+            border-radius: 40px;
+            padding: 40px 20px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.3);
+            text-align: center;
+        }
+
+        .header-title {
+            color: var(--pink-dark);
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        /* การจัดวางเมนูแบบ Grid 2 คอลัมน์ */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background-color: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:active {
+            transform: scale(0.95);
+        }
+
+        .icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .menu-text {
+            color: var(--pink-dark);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu-subtext {
+            color: #888;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        /* ปุ่มสีชมพูเข้มด้านล่าง */
+        .footer-btn {
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 80%;
+            box-shadow: 0 5px 15px rgba(201, 24, 74, 0.3);
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-title">เลือกเมนู</div>
+
+        <div class="menu-grid">
+            <a href="Memories.html" class="menu-item">
+                <span class="icon">📮</span>
+                <span class="menu-text">ความทรงจำ</span>
+                <span class="menu-subtext">เรื่องราวเล็กๆ ที่ไม่เคยลืม</span>
+            </a>
+
+            <a href="Letter.html" class="menu-item">
+                <span class="icon">💌</span>
+                <span class="menu-text">จดหมาย</span>
+                <span class="menu-subtext">ข้อความจากหัวใจ</span>
+            </a>
+
+            <a href="quiz.html" class="menu-item">
+                <span class="icon">🃏</span>
+                <span class="menu-text">แบบทดสอบ</span>
+                <span class="menu-subtext">รู้จักเราดีแค่ไหนนะ</span>
+            </a>
+
+            <a href="Chocolate.html" class="menu-item">
+                <span class="icon">💝</span>
+                <span class="menu-text">ช็อกโกแลต</span>
+                <span class="menu-subtext">ของหวานแทนใจ</span>
+            </a>
+
+            <a href="Polaroid.html" class="menu-item">
+                <span class="icon">📸</span>
+                <span class="menu-text">โพลารอยด์</span>
+                <span class="menu-subtext">เก็บภาพเราตลอดไป</span>
+            </a>
+
+            <a href="OurSong.html" class="menu-item">
+                <span class="icon">🎵</span>
+                <span class="menu-text">เพลงของเรา</span>
+                <span class="menu-subtext">ฟังแล้วคิดถึงกัน</span>
+            </a>
+        </div>
+        <a href="index.html">
+        <button class="footer-btn" >กลับหน้าแรก</button>
+        </a>
+    </div>
+
+</body>
+</html>

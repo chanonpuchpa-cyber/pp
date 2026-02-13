@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>จดหมายจากใจ</title>
+    <style>
+        :root {
+            --pink-bg: #FFE5EC;
+            --pink-main: #FB6F92;
+            --pink-dark: #C9184A;
+            --paper-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--pink-main);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        /* ฝาซองจดหมาย */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 110px solid var(--pink-dark);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        /* ตัวจดหมาย (กระดาษ) */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 280px;
+            height: 180px;
+            background: var(--paper-color);
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: transform 0.8s ease;
+            z-index: 1;
+            overflow-y: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* เมื่อเปิดจดหมาย */
+        .envelope-wrapper.open::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px);
+            height: 300px; /* ขยายความยาวกระดาษเมื่อเปิด */
+            z-index: 3;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            z-index: 4;
+            transition: opacity 0.3s;
+        }
+
+        .open .heart-btn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .footer-btn {
+            position: fixed;
+            bottom: 30px;
+            background-color: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(201, 24, 74, 0.3);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope" onclick="this.classList.toggle('open')">
+        <div class="heart-btn">❤️</div>
+        <div class="letter">
+            <p>
+                <b>ถึง ไออ้วนของเค้า...</b><br><br>
+                วาเลนไทน์ปีนี้ เค้าไม่มีอะไรจะให้นอกจากหัวใจดวงเดิมเพิ่มเติมคือรักเธอมากขึ้นทุกวันนะ ขอบคุณที่เข้ามาเป็นเรื่องราวดีๆ ในชีวิต ขอบคุณที่อดทนและคอยอยู่ข้างๆ กันเสมอมา  เค้าขอโทษที่บางครั้งเค้าก็พูดไม่ดี ทำให้เธอเสียใจ เค้าขอโทษน่าา รักที่สุดเลย<br><br>
+                เค้าสัญญาว่าจะเป็นแฟนที่ดี และจะคอยกวนใจเธอแบบนี้ไปนานๆ เลยนะ! รักเธอที่สุดในโลกเลย  ❤️<br><br>
+                <b>จาก... แฟนที่น่ารักของเธอ</b>
+            </p>
+        </div>
+    </div>
+
+    <a href="menu.html" class="footer-btn">กลับหน้าเมนู</a>
+
+</body>
+</html>

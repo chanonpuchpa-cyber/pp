@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock Our Love</title>
+    <style>
+        :root {
+            --pink-soft: #FFF0F3;
+            --pink-medium: #FFB3C1;
+            --pink-dark: #C9184A;
+        }
+
+        body {
+            background-color: var(--pink-soft);
+            font-family: 'Prompt', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            width: 320px;
+            padding: 40px 20px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .lock-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            color: var(--pink-dark);
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .hint {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* ช่องแสดงจุดรหัสผ่าน - ปรับให้รองรับ 6 จุด */
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px; /* ลดระยะห่างลงนิดหน่อยเพื่อให้พอดี 6 จุด */
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--pink-medium);
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background-color: var(--pink-dark);
+            border-color: var(--pink-dark);
+        }
+
+        /* แป้นตัวเลข */
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .key {
+            width: 60px;
+            height: 60px;
+            background: #f9f9f9;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+            transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .key:active {
+            background: var(--pink-medium);
+            color: white;
+        }
+
+        .error-msg {
+            color: var(--pink-dark);
+            font-size: 12px;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <div class="lock-icon">🔒</div>
+    <div class="title">กรอกรหัสผ่าน</div>
+    <div class="hint">คำใบ้: วันที่เกิดเธอ</div>
+
+    <div class="dots-container" id="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="keypad">
+        <div class="key" onclick="pressKey('1')">1</div>
+        <div class="key" onclick="pressKey('2')">2</div>
+        <div class="key" onclick="pressKey('3')">3</div>
+        <div class="key" onclick="pressKey('4')">4</div>
+        <div class="key" onclick="pressKey('5')">5</div>
+        <div class="key" onclick="pressKey('6')">6</div>
+        <div class="key" onclick="pressKey('7')">7</div>
+        <div class="key" onclick="pressKey('8')">8</div>
+        <div class="key" onclick="pressKey('9')">9</div>
+        <div></div>
+        <div class="key" onclick="pressKey('0')">0</div>
+        <div class="key" onclick="clearKeys()">ลบ</div>
+    </div>
+
+    <div id="error" class="error-msg">รหัสผ่านไม่ถูกต้อง ลองอีกครั้งนะจ๊ะ</div>
+</div>
+
+<script>
+    let currentInput = "";
+    const correctPin = "211046"; // รหัสผ่าน 6 หลักของคุณ
+
+    function pressKey(num) {
+        // เปลี่ยนจาก 4 เป็น 6
+        if (currentInput.length < 6) {
+            currentInput += num;
+            updateDots();
+        }
+
+        // เมื่อใส่ครบ 6 ตัวให้เช็คทันที
+        if (currentInput.length === 6) {
+            setTimeout(checkPin, 200); // ดีเลย์นิดนึงเพื่อให้เห็นจุดสุดท้ายติดก่อนเช็ค
+        }
+    }
+
+    function updateDots() {
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, index) => {
+            if (index < currentInput.length) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function clearKeys() {
+        currentInput = "";
+        updateDots();
+        document.getElementById('error').style.display = 'none';
+    }
+
+    function checkPin() {
+        if (currentInput === correctPin) {
+            alert("เย้! รหัสถูกต้อง ❤️");
+            window.location.href = "Scratch.html"; 
+        } else {
+            document.getElementById('error').style.display = 'block';
+            // สั่นเบาๆ ถ้าเปิดบนมือถือ (Optional)
+            if (navigator.vibrate) navigator.vibrate(200);
+            setTimeout(clearKeys, 1000); 
+        }
+    }
+</script>
+
+</body>
+</html>
